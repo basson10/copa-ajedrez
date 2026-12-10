@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Copa de Campeones de Ajedrez</title>
+<title>Chess Champions Cup</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -110,8 +110,8 @@ input[type=text]{width:100%;font-size:18px;padding:12px 14px;border-radius:12px;
 </style>
 </head>
 <body>
-<div id="app"><div class="wrap"><h1>Copa de Campeones de Ajedrez</h1><p class="sub">Cargando…</p></div></div>
-<div class="conn" id="conn">conectando…</div>
+<div id="app"><div class="wrap"><h1>Chess Champions Cup</h1><p class="sub">Loading…</p></div></div>
+<div class="conn" id="conn">connecting…</div>
 <script>//---------------------------------------------------------------------
 //
 // QR Code Generator for JavaScript
@@ -2424,101 +2424,101 @@ var qrcode = function() {
 <script>
 {
 /* ---------- Preguntas (de los concursos Chess Champions Cup, Parte 1 y 2) ---------- */
-const VF=["Verdadero","Falso"];
+const VF=["True","False"];
 const R=[
-{id:"p1r1",n:"Parte 1 · Ronda 1 · ¿Verdadero o falso?",s:15,q:[
-["Un tablero de ajedrez tiene 64 casillas.",VF,0],
-["Las blancas siempre hacen la primera jugada.",VF,0],
-["El alfil se mueve en líneas rectas: arriba, abajo y a los lados.",VF,1],
-["El peón captura en diagonal, una casilla hacia adelante.",VF,0],
-["El caballo es la única pieza que puede saltar sobre otras piezas.",VF,0],
-["Puedes enrocar cuando tu rey está en jaque.",VF,1],
-["Al inicio, la dama se coloca en una casilla de su propio color.",VF,0],
-["El rey puede moverse dos casillas en cualquier dirección.",VF,1]]},
-{id:"p1r2",n:"Parte 1 · Ronda 2 · El poder de las piezas",s:20,q:[
-["¿Qué pieza se mueve en forma de “L”?",["Alfil","Caballo","Torre"],1],
-["¿Con cuántos peones empieza cada jugador?",["8","6","10"],0],
-["Un peón llega a la última fila. ¿Qué pasa?",["Se retira","Vuelve atrás","Se corona"],2],
-["¿Cuál es la pieza más poderosa?",["Dama","Rey","Torre"],0],
-["Cuando una partida termina y nadie gana, es…",["Jaque","Jaque mate","Tablas"],2],
-["Tu rey está a salvo, pero no tienes jugadas legales. Es…",["Jaque mate","Ahogado","Enroque"],1]]},
-{id:"p1r3",n:"Parte 1 · Ronda 3 · ¿Cuánto vale?",s:15,q:[
-["¿Cuántos puntos vale el peón? ♟",["1","3","5","9"],0],
-["¿Cuántos puntos vale el caballo? ♞",["1","3","5","9"],1],
-["¿Cuántos puntos vale el alfil? ♝",["1","3","5","9"],1],
-["¿Cuántos puntos vale la torre? ♜",["3","5","7","9"],1],
-["¿Cuántos puntos vale la dama? ♛",["5","7","9","12"],2]]},
-{id:"p1r4",n:"Parte 1 · Ronda 4 · Trivia de ajedrez",s:20,q:[
-["El ajedrez nació hace más de 1.400 años en…",["Brasil","India","Canadá"],1],
-["Al armar el tablero, la casilla de la esquina a tu DERECHA es…",["Clara","Oscura","De cualquier color"],0],
-["La captura del peón “en passant” significa en francés…",["Buena suerte","Fin del juego","Al paso"],2],
-["¿Qué pieza NUNCA puede ser capturada?",["Dama","Torre","Rey"],2],
-["El “Mate del Loco”, el jaque mate más rápido, toma…",["2 jugadas","5 jugadas","10 jugadas"],0]]},
-{id:"p1r5",n:"Parte 1 · Ronda 5 · Detective del tablero",s:25,q:(()=>{const b="Ne4 qd7 c6:1 f3:2 h5:3 b2:4 g8:5";return[
-["¿Cómo se llama la casilla 1?",["c6","f6","c3","b6"],0,b],
-["¿Cómo se llama la casilla 2?",["f2","f3","c3","g3"],1,b],
-["¿Cómo se llama la casilla 3?",["h4","g5","h5","e5"],2,b],
-["¿Cómo se llama la casilla 4?",["b7","a2","c2","b2"],3,b],
-["¿Cómo se llama la casilla 5?",["g8","h8","g1","f8"],0,b],
-["¿En qué casilla está el caballo blanco? ♘",["d4","e5","e4","f4"],2,b],
-["¿En qué casilla está la dama negra? ♛",["e7","d7","d2","c7"],1,b]]})()},
-{id:"p1r6",n:"Parte 1 · Ronda 6 · Código secreto",s:15,q:[
-["En la notación del ajedrez, ¿qué significa “x”?",["Jaque","Captura","Jaque mate","Caballo"],1],
-["¿Qué significa “+”?",["Jaque","Captura","Enroque corto","Jaque mate"],0],
-["¿Qué significa “#”?",["Captura","Jaque","Jaque mate","Enroque largo"],2],
-["¿Qué significa “O-O”?",["Enroque largo","Jaque","Enroque corto","Captura"],2],
-["¿Qué significa “O-O-O”?",["Enroque corto","Enroque largo","Jaque mate","Caballo"],1],
-["¿Qué pieza es la “N”?",["Rey","Dama","Caballo","Alfil"],2]]},
-{id:"p1r7",n:"Parte 1 · Ronda 7 · ¡Mate en una!",s:45,q:[
-["Juegan las blancas. ¿Qué jugada da JAQUE MATE? (El rey negro está atrapado por sus peones)",["Ra8","Ra7","Re1","Kf1"],0,"Ra1 Kg1 Pf2 Pg2 Ph2 kg8 pf7 pg7 ph7"],
-["Juegan las blancas. ¿Qué jugada da JAQUE MATE? (¡El peón de f7 es el punto débil!)",["Qxe5","Qxf7","Bxf7","Qxh7"],1,"Ra1 Nb1 Bc1 Ke1 Ng1 Rh1 Pa2 Pb2 Pc2 Pd2 Pf2 Pg2 Ph2 Bc4 Pe4 Qh5 ra8 bc8 qd8 ke8 bf8 rh8 pa7 pb7 pc7 pd7 pf7 pg7 ph7 nc6 nf6 pe5"],
-["Juegan las blancas. ¿Qué jugada da JAQUE MATE? (¡Las negras están atrapadas por sus propias piezas!)",["Nxh7","Ne6","Nf7","Nh3"],2,"Ng5 Kg1 Pf2 Pg2 Ph2 rg8 kh8 pa7 pb7 pg7 ph7"]]},
-{id:"p2r1",n:"Parte 2 · Ronda 1 · ¿Verdadero o falso?",s:15,q:[
-["La torre se mueve en líneas rectas.",VF,0],
-["Los peones pueden moverse hacia atrás.",VF,1],
-["En su primera jugada, un peón puede avanzar 2 casillas.",VF,0],
-["Un alfil nunca cambia el color de su casilla.",VF,0],
-["Al enrocar, el rey se mueve 2 casillas.",VF,0],
-["Tu rey puede moverse a una casilla donde quede en jaque.",VF,1],
-["Cada jugador empieza con 16 piezas.",VF,0],
-["Un peón puede coronarse en rey.",VF,1]]},
-{id:"p2r2",n:"Parte 2 · Ronda 2 · Decisiones inteligentes",s:20,q:[
-["¿Qué pieza SOLO puede moverse en diagonal?",["Torre","Alfil","Dama"],1],
-["¿En qué casilla empieza la dama blanca?",["d1","e1","d8"],0],
-["Cuando enrocas, ¿qué dos piezas se mueven?",["Rey y dama","Rey y torre","Torre y alfil"],1],
-["Una jugada que ataca dos piezas a la vez es una…",["Horquilla","Clavada","Tablas"],0],
-["¿Cuánto puede moverse el rey en un turno (sin enroque)?",["1 casilla","2 casillas","3 casillas"],0],
-["¿Qué pieza empieza la partida en las esquinas?",["Caballo","Alfil","Torre"],2]]},
-{id:"p2r3",n:"Parte 2 · Ronda 3 · Cuenta las jugadas",s:30,q:[
-["El rey está SOLO en d4. ¿A cuántas casillas puede ir?",["4","6","8","9"],2,"Kd4"],
-["La dama está SOLA en d4. ¿A cuántas casillas puede ir?",["14","21","27","32"],2,"Qd4"],
-["La torre está SOLA en d4. ¿A cuántas casillas puede ir?",["8","12","14","16"],2,"Rd4"],
-["El alfil está SOLO en d4. ¿A cuántas casillas puede ir?",["7","11","13","14"],2,"Bd4"],
-["El caballo está SOLO en d4. ¿A cuántas casillas puede ir?",["4","6","8","10"],2,"Nd4"]]},
-{id:"p2r4",n:"Parte 2 · Ronda 4 · Historia del ajedrez",s:20,q:[
-["“Jaque mate” viene del persa “shah mat”. Significa…",["Buena partida","El rey está derrotado","Juguemos"],1],
-["El primer Campeón Mundial oficial (1886) fue…",["Magnus Carlsen","Wilhelm Steinitz","Bobby Fischer"],1],
-["Magnus Carlsen (5 veces campeón mundial) es de…",["Noruega","España","Japón"],0],
-["En 1997, ¿qué computadora le ganó a Garry Kasparov?",["Robo Rook","Super King","Deep Blue"],2],
-["El Día Internacional del Ajedrez es cada…",["25 de diciembre","20 de julio","1 de mayo"],1]]},
-{id:"p2r5",n:"Parte 2 · Ronda 5 · Lector de notación",s:20,q:[
-["¿Qué significa la jugada Nf3?",["Peón a f3","Caballo a f3","Rey a f3","Alfil a f3"],1],
-["¿Qué significa la jugada Bc4?",["Alfil a c4","Torre a c4","Caballo a c4","Dama a c4"],0],
-["¿Qué significa la jugada e5? (sin mayúscula)",["Rey a e5","Alfil a e5","Peón a e5","Dama a e5"],2],
-["¿Qué significa la jugada Qxd7?",["Dama a d7 con jaque","Rey captura en d7","Dama captura en d7","Torre captura en d7"],2],
-["¿Qué significa la jugada Rh8+?",["Torre a h8 con jaque","Rey a h8","Torre captura en h8","Torre a h8 con mate"],0],
-["¿Qué significa la jugada Kxf2?",["Caballo captura en f2","Rey captura en f2","Rey a f2 con jaque","Dama captura en f2"],1]]},
-{id:"p2r6",n:"Parte 2 · Ronda 6 · El camino de la dama",s:25,q:(()=>{const b="Qd4 pd6 pf6 d8:1 h8:2 a1:3 e6:4 g1:5 a4:6",o=["Sí","No"];return[
-["¿Puede la dama blanca llegar a la casilla 1 en UNA jugada?",o,1,b],
-["¿Puede la dama blanca llegar a la casilla 2 en UNA jugada?",o,1,b],
-["¿Puede la dama blanca llegar a la casilla 3 en UNA jugada?",o,0,b],
-["¿Puede la dama blanca llegar a la casilla 4 en UNA jugada?",o,1,b],
-["¿Puede la dama blanca llegar a la casilla 5 en UNA jugada?",o,0,b],
-["¿Puede la dama blanca llegar a la casilla 6 en UNA jugada?",o,0,b]]})()},
-{id:"p2r7",n:"Parte 2 · Ronda 7 · Desafío táctico",s:45,q:[
-["Mate en una: ¡la dama y el alfil trabajan en equipo!",["Qg5","Bxg7","Qxg7","Qd7"],2,"Qg4 Bb2 Kg1 Pa2 Pf2 Pg2 Ph2 ra8 rf8 kg8 pa7 pb7 pf7 pg7 ph7"],
-["Encuentra la horquilla: ¡da jaque al rey Y ataca a la torre!",["Nd6","Nc7","Na7","Nd4"],1,"Nb5 Kg1 Pf2 Pg2 Ph2 ra8 ke8 pa7 pf7 pg7 ph7"],
-["Mate en una: dos torres suben la escalera…",["Ra8","Rh7","Rb7","Rb8"],3,"Ra7 Rb1 Kf2 kh8 pa6 pc5"]]}];
+{id:"p1r1",n:"Part 1 · Round 1 · True or False?",s:15,q:[
+["A chessboard has 64 squares.",VF,0],
+["White always makes the first move.",VF,0],
+["The bishop moves in straight lines, up, down and sideways.",VF,1],
+["A pawn captures diagonally, one square forward.",VF,0],
+["The knight is the only piece that can jump over other pieces.",VF,0],
+["You are allowed to castle when your king is in check.",VF,1],
+["At the start, the queen stands on a square of her own color.",VF,0],
+["The king can move two squares in any direction.",VF,1]]},
+{id:"p1r2",n:"Part 1 · Round 2 · Piece Power",s:20,q:[
+["Which piece moves in an “L” shape?",["Bishop","Knight","Rook"],1],
+["How many pawns does each player start with?",["8","6","10"],0],
+["A pawn reaches the last row. What happens?",["Removed","Goes back","Promoted"],2],
+["Which piece is the most powerful?",["Queen","King","Rook"],0],
+["When a game ends and nobody wins, it’s a…",["Check","Checkmate","Draw"],2],
+["Your king is safe, but you have no legal moves. It’s…",["Checkmate","Stalemate","Castling"],1]]},
+{id:"p1r3",n:"Part 1 · Round 3 · What’s It Worth?",s:15,q:[
+["How many points is a pawn worth? ♟",["1","3","5","9"],0],
+["How many points is a knight worth? ♞",["1","3","5","9"],1],
+["How many points is a bishop worth? ♝",["1","3","5","9"],1],
+["How many points is a rook worth? ♜",["3","5","7","9"],1],
+["How many points is a queen worth? ♛",["5","7","9","12"],2]]},
+{id:"p1r4",n:"Part 1 · Round 4 · Chess Trivia",s:20,q:[
+["Chess was born over 1,400 years ago in…",["Brazil","India","Canada"],1],
+["In the setup, the corner square on your RIGHT is…",["Light","Dark","Any color"],0],
+["The pawn capture “en passant” is French for…",["Good luck","Game over","In passing"],2],
+["Which piece can NEVER be captured?",["Queen","Rook","King"],2],
+["“Fool’s Mate”, the fastest checkmate, takes…",["2 moves","5 moves","10 moves"],0]]},
+{id:"p1r5",n:"Part 1 · Round 5 · Board Detective",s:25,q:(()=>{const b="Ne4 qd7 c6:1 f3:2 h5:3 b2:4 g8:5";return[
+["What is the name of square 1?",["c6","f6","c3","b6"],0,b],
+["What is the name of square 2?",["f2","f3","c3","g3"],1,b],
+["What is the name of square 3?",["h4","g5","h5","e5"],2,b],
+["What is the name of square 4?",["b7","a2","c2","b2"],3,b],
+["What is the name of square 5?",["g8","h8","g1","f8"],0,b],
+["The white knight is on… ♘",["d4","e5","e4","f4"],2,b],
+["The black queen is on… ♛",["e7","d7","d2","c7"],1,b]]})()},
+{id:"p1r6",n:"Part 1 · Round 6 · Secret Chess Code",s:15,q:[
+["In chess notation, what does “x” mean?",["Check","Capture","Checkmate","Knight"],1],
+["What does “+” mean?",["Check","Capture","Short castle (kingside)","Checkmate"],0],
+["What does “#” mean?",["Capture","Check","Checkmate","Long castle (queenside)"],2],
+["What does “O-O” mean?",["Long castle (queenside)","Check","Short castle (kingside)","Capture"],2],
+["What does “O-O-O” mean?",["Short castle (kingside)","Long castle (queenside)","Checkmate","Knight"],1],
+["Which piece is “N”?",["King","Queen","Knight","Bishop"],2]]},
+{id:"p1r7",n:"Part 1 · Round 7 · Mate in One!",s:45,q:[
+["White to move. Which move gives CHECKMATE? (The black king is stuck behind his pawns…)",["Ra8","Ra7","Re1","Kf1"],0,"Ra1 Kg1 Pf2 Pg2 Ph2 kg8 pf7 pg7 ph7"],
+["White to move. Which move gives CHECKMATE? (The f7 pawn is the weak spot!)",["Qxe5","Qxf7","Bxf7","Qxh7"],1,"Ra1 Nb1 Bc1 Ke1 Ng1 Rh1 Pa2 Pb2 Pc2 Pd2 Pf2 Pg2 Ph2 Bc4 Pe4 Qh5 ra8 bc8 qd8 ke8 bf8 rh8 pa7 pb7 pc7 pd7 pf7 pg7 ph7 nc6 nf6 pe5"],
+["White to move. Which move gives CHECKMATE? (Black is trapped by his own pieces!)",["Nxh7","Ne6","Nf7","Nh3"],2,"Ng5 Kg1 Pf2 Pg2 Ph2 rg8 kh8 pa7 pb7 pg7 ph7"]]},
+{id:"p2r1",n:"Part 2 · Round 1 · True or False?",s:15,q:[
+["A rook moves in straight lines.",VF,0],
+["Pawns can move backwards.",VF,1],
+["A pawn’s first move can be 2 squares.",VF,0],
+["A bishop never changes square color.",VF,0],
+["When castling, the king moves 2 squares.",VF,0],
+["Your king may move into check.",VF,1],
+["Each player starts with 16 pieces.",VF,0],
+["A pawn can be promoted to a king.",VF,1]]},
+{id:"p2r2",n:"Part 2 · Round 2 · Smart Choices",s:20,q:[
+["Which piece can ONLY move diagonally?",["Rook","Bishop","Queen"],1],
+["On which square does the white queen start?",["d1","e1","d8"],0],
+["When you castle, which two pieces move?",["King, queen","King, rook","Rook, bishop"],1],
+["One move that attacks two pieces at once is a…",["Fork","Pin","Draw"],0],
+["How far can a king move in one turn (no castling)?",["1 square","2 squares","3 squares"],0],
+["Which piece starts the game in the corners?",["Knight","Bishop","Rook"],2]]},
+{id:"p2r3",n:"Part 2 · Round 3 · Count the Moves",s:30,q:[
+["The king is ALONE on d4. How many squares can it go to?",["4","6","8","9"],2,"Kd4"],
+["The queen is ALONE on d4. How many squares can it go to?",["14","21","27","32"],2,"Qd4"],
+["The rook is ALONE on d4. How many squares can it go to?",["8","12","14","16"],2,"Rd4"],
+["The bishop is ALONE on d4. How many squares can it go to?",["7","11","13","14"],2,"Bd4"],
+["The knight is ALONE on d4. How many squares can it go to?",["4","6","8","10"],2,"Nd4"]]},
+{id:"p2r4",n:"Part 2 · Round 4 · Chess History Trivia",s:20,q:[
+["“Checkmate” is Persian “shah mat”. It means…",["Good game","King is defeated","Let’s play"],1],
+["The first official World Champion (1886) was…",["M. Carlsen","W. Steinitz","B. Fischer"],1],
+["Magnus Carlsen (5-time champion) is from…",["Norway","Spain","Japan"],0],
+["In 1997, which computer beat Garry Kasparov?",["Robo Rook","Super King","Deep Blue"],2],
+["International Chess Day is every year on…",["December 25","July 20","May 1"],1]]},
+{id:"p2r5",n:"Part 2 · Round 5 · Notation Reader",s:20,q:[
+["What does the move Nf3 mean?",["Pawn to f3","Knight to f3","King to f3","Bishop to f3"],1],
+["What does the move Bc4 mean?",["Bishop to c4","Rook to c4","Knight to c4","Queen to c4"],0],
+["What does the move e5 mean? (no capital letter)",["King to e5","Bishop to e5","Pawn to e5","Queen to e5"],2],
+["What does the move Qxd7 mean?",["Queen to d7 with check","King captures on d7","Queen captures on d7","Rook captures on d7"],2],
+["What does the move Rh8+ mean?",["Rook to h8 with check","King to h8","Rook captures on h8","Rook to h8 with checkmate"],0],
+["What does the move Kxf2 mean?",["Knight captures on f2","King captures on f2","King to f2 with check","Queen captures on f2"],1]]},
+{id:"p2r6",n:"Part 2 · Round 6 · Queen’s Path",s:25,q:(()=>{const b="Qd4 pd6 pf6 d8:1 h8:2 a1:3 e6:4 g1:5 a4:6",o=["Yes","No"];return[
+["Can the white queen reach square 1 in ONE move?",o,1,b],
+["Can the white queen reach square 2 in ONE move?",o,1,b],
+["Can the white queen reach square 3 in ONE move?",o,0,b],
+["Can the white queen reach square 4 in ONE move?",o,1,b],
+["Can the white queen reach square 5 in ONE move?",o,0,b],
+["Can the white queen reach square 6 in ONE move?",o,0,b]]})()},
+{id:"p2r7",n:"Part 2 · Round 7 · Tactics Challenge",s:45,q:[
+["Mate in One: the queen and bishop work as a team!",["Qg5","Bxg7","Qxg7","Qd7"],2,"Qg4 Bb2 Kg1 Pa2 Pf2 Pg2 Ph2 ra8 rf8 kg8 pa7 pb7 pf7 pg7 ph7"],
+["Find the Fork: check the king AND attack the rook!",["Nd6","Nc7","Na7","Nd4"],1,"Nb5 Kg1 Pf2 Pg2 Ph2 ra8 ke8 pa7 pf7 pg7 ph7"],
+["Mate in One: two rooks climb the ladder…",["Ra8","Rh7","Rb7","Rb8"],3,"Ra7 Rb1 Kf2 kh8 pa6 pc5"]]}];
 
 /* ---------- utilidades ---------- */
 const $=s=>document.querySelector(s),app=$("#app");
@@ -2541,8 +2541,8 @@ function board(spec,size){
 function av(t){return`<span class="av" style="background:${AVC[t.c|0]||AVC[0]}">${AVP[t.p|0]||AVP[0]}</span>`}
 function mqttConnect(bi,onConnect){
   const c=mqtt.connect(BROKERS[bi],{clientId:"cc"+Math.random().toString(16).slice(2,10),reconnectPeriod:2000,connectTimeout:8000,keepalive:30});
-  c.on("connect",()=>{conn.textContent="● en línea";conn.classList.remove("bad");onConnect&&onConnect()});
-  c.on("offline",()=>{conn.textContent="sin conexión… reintentando";conn.classList.add("bad")});
+  c.on("connect",()=>{conn.textContent="● online";conn.classList.remove("bad");onConnect&&onConnect()});
+  c.on("offline",()=>{conn.textContent="offline… retrying";conn.classList.add("bad")});
   return c}
 let actx;function beep(f,d=.12,v=.08){try{actx=actx||new AudioContext();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=f;g.gain.value=v;o.connect(g);g.connect(actx.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+d);o.stop(actx.currentTime+d)}catch(e){}}
 function confetti(){const c=document.createElement("div");c.className="confetti";for(let i=0;i<120;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"vw";p.style.background=AVC[i%6];p.style.animationDuration=2+Math.random()*3+"s";p.style.animationDelay=Math.random()*1.5+"s";c.appendChild(p)}document.body.appendChild(c);setTimeout(()=>c.remove(),7000)}
@@ -2600,48 +2600,48 @@ function host(){
     if(G.ph=="lobby"){
       let qrs="";try{const q=qrcode(0,"M");q.addData(url);q.make();qrs=q.createSvgTag({cellSize:8,margin:2,scalable:true})}catch(e){}
       app.innerHTML=`<div class="wrap"><div class="lobby"><div class="card" style="text-align:center">
-        <div class="qr">${qrs}</div><p style="margin:14px 0 2px">Código de sala</p><div class="code">${G.code}</div>
-        <p class="url">${esc(url)}</p>${location.protocol=="file:"?`<p class="pill bad">Ojo: abriste el archivo desde tu computador. Para que los celulares entren, publícalo en internet (ver instrucciones).</p>`:""}</div>
-        <div><span class="crown">♚${VS}</span><h1>¡Bienvenidas, familias!</h1>
-        <p class="sub" style="font-size:20px">Escaneen el código con la cámara del celular, escriban el nombre de su familia y elijan su pieza. Respondan juntos, papás y niños: ¡acertar rápido da más puntos!</p>
-        <div class="row" style="margin:14px 0"><button class="big" id="nx" ${nT?"":"disabled"}>¡Empezar! (${G.qs.length} preguntas)</button><span class="pill">${nT} ${nT==1?"equipo":"equipos"}</span></div>
-        <div class="teams">${ranked().map(t=>`<span class="chip">${av(t)}${esc(t.n)}</span>`).join("")||`<p class="sub">Esperando a las familias…</p>`}</div>
-        <p style="margin-top:28px"><button class="ghost" id="reset">Nueva partida</button></p></div></div></div>`;
+        <div class="qr">${qrs}</div><p style="margin:14px 0 2px">Room code</p><div class="code">${G.code}</div>
+        <p class="url">${esc(url)}</p>${location.protocol=="file:"?`<p class="pill bad">Note: this file was opened locally. Open the online link so phones can join.</p>`:""}</div>
+        <div><span class="crown">♚${VS}</span><h1>Welcome, families!</h1>
+        <p class="sub" style="font-size:20px">Scan the code with your phone camera, type your family team name and pick your piece. Answer together, parents and kids: fast correct answers score more points!</p>
+        <div class="row" style="margin:14px 0"><button class="big" id="nx" ${nT?"":"disabled"}>Start! (${G.qs.length} questions)</button><span class="pill">${nT} ${nT==1?"team":"teams"}</span></div>
+        <div class="teams">${ranked().map(t=>`<span class="chip">${av(t)}${esc(t.n)}</span>`).join("")||`<p class="sub">Waiting for families…</p>`}</div>
+        <p style="margin-top:28px"><button class="ghost" id="reset">New game</button></p></div></div></div>`;
       $("#nx").onclick=()=>ask(0);$("#reset").onclick=resetGame;return}
     if(G.ph=="q"||G.ph=="rev"){const rv=G.ph=="rev";const cnt=Q.o.map((_,i)=>Object.values(G.ans).filter(a=>a.c===i).length),na=Object.keys(G.ans).length;
       const p=rv?0:Math.max(0,(G.end-Date.now())/(G.end-G.st)*100);
-      app.innerHTML=`<div class="wrap"><div class="qhead"><span class="pill">${esc(Q.r)}</span><span class="pill">Pregunta ${G.qi+1} de ${G.qs.length}</span></div>
+      app.innerHTML=`<div class="wrap"><div class="qhead"><span class="pill">${esc(Q.r)}</span><span class="pill">Question ${G.qi+1} of ${G.qs.length}</span></div>
         <div class="qtext">${esc(Q.t)}</div>
-        <div class="qbody">${rv?`<div class="answered"><b>${cnt[Q.a]}</b>de ${nT} acertaron</div>`:`<div class="timer" id="tm" style="--p:${p}"><span>${Math.ceil((G.end-Date.now())/1000)}</span></div>`}
+        <div class="qbody">${rv?`<div class="answered"><b>${cnt[Q.a]}</b>of ${nT} got it right</div>`:`<div class="timer" id="tm" style="--p:${p}"><span>${Math.ceil((G.end-Date.now())/1000)}</span></div>`}
           ${board(Q.b,Math.min(400,innerHeight*.42))}
-          ${rv?`<button class="big" id="nx">Ver posiciones ▸</button>`:`<div class="answered"><b>${na}</b>de ${nT} respondieron</div>`}</div>
+          ${rv?`<button class="big" id="nx">Leaderboard ▸</button>`:`<div class="answered"><b>${na}</b>of ${nT} answered</div>`}</div>
         <div class="opts">${Q.o.map((o,i)=>`<div class="opt o${i} ${rv?(i===Q.a?"win":"dim"):""}"><span class="ic">${rv&&i===Q.a?"✔":ICONS[i]}</span><span>${esc(o)}</span>${rv?`<span class="cnt">${cnt[i]}</span><span class="bar" style="width:${nT?cnt[i]/nT*100:0}%"></span>`:""}</div>`).join("")}</div>
-        ${rv?"":`<p style="text-align:center;margin-top:14px"><button class="ghost" id="skip">Mostrar respuesta ya</button></p>`}</div>`;
+        ${rv?"":`<p style="text-align:center;margin-top:14px"><button class="ghost" id="skip">Show answer now</button></p>`}</div>`;
       if(rv)$("#nx").onclick=next;else $("#skip").onclick=reveal;return}
     if(G.ph=="board"){const last=G.qi+1>=G.qs.length;
-      app.innerHTML=`<div class="wrap" style="text-align:center"><h1>Tabla de posiciones</h1><p class="sub">Después de la pregunta ${G.qi+1} de ${G.qs.length}</p>
+      app.innerHTML=`<div class="wrap" style="text-align:center"><h1>Leaderboard</h1><p class="sub">After question ${G.qi+1} of ${G.qs.length}</p>
         <div class="lb">${ranked().slice(0,8).map((t,i)=>`<div class="lbr" style="animation-delay:${i*.08}s"><span class="rk">${i+1}</span>${av(t)}<span class="nm">${esc(t.n)}</span>${t.lp?`<span class="gain">+${t.lp}</span>`:""}<span>${t.s}</span></div>`).join("")}</div>
-        <p style="margin-top:22px"><button class="big" id="nx">${last?"¡Ver ganadores! 🏆":"Siguiente pregunta ▸"}</button></p></div>`;
+        <p style="margin-top:22px"><button class="big" id="nx">${last?"See the winners! 🏆":"Next question ▸"}</button></p></div>`;
       $("#nx").onclick=next;return}
     if(G.ph=="end"){const r=ranked(),ord=[1,0,2],h=[210,150,110],col=["#f2c94c","#d7dde3","#d49a6a"];
-      app.innerHTML=`<div class="wrap" style="text-align:center"><span class="crown">♛${VS}</span><h1>¡Campeones de la Copa!</h1>
+      app.innerHTML=`<div class="wrap" style="text-align:center"><span class="crown">♛${VS}</span><h1>Cup Champions!</h1>
         <div class="podium">${ord.filter(i=>r[i]).map(i=>`<div class="pod">${av(r[i])}<div class="nm">${esc(r[i].n)}</div><div>${r[i].s} pts</div><div class="blk" style="height:${h[i]}px;background:${col[i]}">${i+1}</div></div>`).join("")}</div>
         <div class="lb">${r.slice(3).map((t,i)=>`<div class="lbr"><span class="rk">${i+4}</span>${av(t)}<span class="nm">${esc(t.n)}</span><span>${t.s}</span></div>`).join("")}</div>
-        <p style="margin-top:24px"><button class="ghost" id="reset">Nueva partida</button></p></div>`;
+        <p style="margin-top:24px"><button class="ghost" id="reset">New game</button></p></div>`;
       $("#reset").onclick=resetGame}
   }
   function resetGame(){const ok=$("#reset");if(ok.dataset.sure){if(cli){cli.publish(PFX+G.code+"/s",JSON.stringify({ph:"closed"}),{qos:1,retain:true});cli.end()}cli=null;G=null;ls.set("cc-host",null);renderSetup()}
-    else{ok.dataset.sure=1;ok.textContent="¿Seguro? Toca otra vez para borrar todo"}}
+    else{ok.dataset.sure=1;ok.textContent="Sure? Tap again to erase everything"}}
   function renderSetup(){
     app.innerHTML=`<div class="wrap"><div class="grid2"><div><span class="crown">♚${VS}</span><h1>Copa de Campeones de Ajedrez</h1>
-      <p class="sub" style="font-size:20px">Quiz en vivo para familias. Proyecta esta pantalla; cada familia entra con su celular escaneando el código QR y responden juntos, papás y niños.</p>
-      <div class="card" style="margin-top:18px"><h2>Tiempo para responder</h2><div class="row">
-        <label class="pill"><input type="radio" name="m" value="0.75"> Rápido</label>
+      <p class="sub" style="font-size:20px">Live quiz for families. Project this screen; each family joins on a phone by scanning the QR code, and parents and kids answer together.</p>
+      <div class="card" style="margin-top:18px"><h2>Time to answer</h2><div class="row">
+        <label class="pill"><input type="radio" name="m" value="0.75"> Fast</label>
         <label class="pill"><input type="radio" name="m" value="1" checked> Normal</label>
-        <label class="pill"><input type="radio" name="m" value="1.5"> Con calma</label></div>
-        <p style="margin-top:18px"><button class="big" id="go">Crear sala ▸</button></p><p class="sub" id="cnt"></p></div></div>
-      <div class="card rounds"><h2>Rondas</h2>${R.map((r,i)=>`<label><input type="checkbox" value="${r.id}" ${i<7?"checked":""}> ${esc(r.n)} <small>${r.q.length} preg.</small></label>`).join("")}</div></div></div>`;
-    const upd=()=>{const n=[...document.querySelectorAll(".rounds input:checked")].reduce((a,c)=>a+R.find(r=>r.id==c.value).q.length,0);$("#cnt").textContent=n+" preguntas seleccionadas";$("#go").disabled=!n};
+        <label class="pill"><input type="radio" name="m" value="1.5"> Relaxed</label></div>
+        <p style="margin-top:18px"><button class="big" id="go">Create room ▸</button></p><p class="sub" id="cnt"></p></div></div>
+      <div class="card rounds"><h2>Rounds</h2>${R.map((r,i)=>`<label><input type="checkbox" value="${r.id}" ${i<7?"checked":""}> ${esc(r.n)} <small>${r.q.length} q.</small></label>`).join("")}</div></div></div>`;
+    const upd=()=>{const n=[...document.querySelectorAll(".rounds input:checked")].reduce((a,c)=>a+R.find(r=>r.id==c.value).q.length,0);$("#cnt").textContent=n+" questions selected";$("#go").disabled=!n};
     document.querySelectorAll(".rounds input").forEach(c=>c.onchange=upd);upd();
     $("#go").onclick=()=>{beep(660);newGame([...document.querySelectorAll(".rounds input:checked")].map(c=>c.value),+document.querySelector("[name=m]:checked").value)};
     conn.classList.add("hide")}
@@ -2660,11 +2660,11 @@ function player(){
       if(me.joined&&S.teams&&!S.teams[me.id]&&S.ph!="closed")join();render()})}
   function form(){
     app.innerHTML=`<div class="pwrap"><span class="crown" style="font-size:48px">♚${VS}</span><h2>Copa de Campeones de Ajedrez</h2>
-      <p class="sub">Sala <b>${esc(sala)}</b>. Inscriban a su familia como equipo y respondan juntos.</p>
-      <form id="f"><label class="field"><span>Nombre del equipo</span><input type="text" id="n" maxlength="30" placeholder="Ej: Familia González" value="${esc(me.n)}" required autocomplete="off"></label>
-      <div class="field"><span>Elijan su pieza</span><div class="pick" id="pp">${AVP.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${i==me.p}">${p}</button>`).join("")}</div></div>
-      <div class="field"><span>Y su color</span><div class="pick" id="pc">${AVC.map((c,i)=>`<button type="button" class="cl" data-i="${i}" aria-pressed="${i==me.c}" style="background:${c}" aria-label="color ${i+1}"></button>`).join("")}</div></div>
-      <p style="margin-top:18px"><button class="big" style="width:100%">¡Entrar a jugar!</button></p></form></div>`;
+      <p class="sub">Room <b>${esc(sala)}</b>. Sign up your family as a team and answer together.</p>
+      <form id="f"><label class="field"><span>Team name</span><input type="text" id="n" maxlength="30" placeholder="e.g. The Smith Family" value="${esc(me.n)}" required autocomplete="off"></label>
+      <div class="field"><span>Pick your piece</span><div class="pick" id="pp">${AVP.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${i==me.p}">${p}</button>`).join("")}</div></div>
+      <div class="field"><span>And your color</span><div class="pick" id="pc">${AVC.map((c,i)=>`<button type="button" class="cl" data-i="${i}" aria-pressed="${i==me.c}" style="background:${c}" aria-label="color ${i+1}"></button>`).join("")}</div></div>
+      <p style="margin-top:18px"><button class="big" style="width:100%">Join the game!</button></p></form></div>`;
     const pick=(sel,k)=>$(sel).onclick=e=>{const b=e.target.closest("button");if(!b)return;me[k]=+b.dataset.i;$(sel).querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b))};
     pick("#pp","p");pick("#pc","c");
     $("#f").onsubmit=e=>{e.preventDefault();const n=$("#n").value.trim();if(!n)return;me.n=n;me.joined=true;lastKey="";save();join();render()}}
@@ -2674,15 +2674,15 @@ function player(){
     if(!me.joined)return form();
     const T=S&&S.teams&&S.teams[me.id],head=`<div class="me">${av(me)}<span style="flex:1">${esc(me.n)}</span>${T?`<span class="pill">${T.s} pts</span>`:""}</div>`;
     const key=S?[S.ph,S.qi,answered[S.qi],T&&T.s].join("|"):"";
-    if(!S){app.innerHTML=`<div class="pwrap">${head}<div class="status"><div><p class="res">Conectando…</p><p class="sub">Si tarda mucho, revisen el internet del celular.</p></div></div></div>`;return}
+    if(!S){app.innerHTML=`<div class="pwrap">${head}<div class="status"><div><p class="res">Connecting…</p><p class="sub">If this takes long, check the phone’s internet.</p></div></div></div>`;return}
     if(key==lastKey)return;lastKey=key;clearInterval(rt);
-    if(S.ph=="closed"){app.innerHTML=`<div class="pwrap">${head}<div class="status"><p class="res">La partida terminó</p></div></div>`;return}
-    if(S.ph=="lobby"){app.innerHTML=`<div class="pwrap">${head}<div class="status"><div><span class="crown">${AVP[me.p]}</span><p class="res">¡Están dentro!</p><p class="sub" style="font-size:20px">Miren la pantalla grande. El juego empieza en un momento.</p><p><button class="ghost" id="ed">Cambiar nombre o pieza</button></p></div></div></div>`;
+    if(S.ph=="closed"){app.innerHTML=`<div class="pwrap">${head}<div class="status"><p class="res">The game is over</p></div></div>`;return}
+    if(S.ph=="lobby"){app.innerHTML=`<div class="pwrap">${head}<div class="status"><div><span class="crown">${AVP[me.p]}</span><p class="res">You’re in!</p><p class="sub" style="font-size:20px">Look at the big screen. The game starts soon.</p><p><button class="ghost" id="ed">Change name or piece</button></p></div></div></div>`;
       $("#ed").onclick=()=>{me.joined=false;lastKey="";form()};return}
     if(S.ph=="q"){const a=answered[S.qi],q=S.q;
-      if(a!=null){app.innerHTML=`<div class="pwrap">${head}<div class="status"><div><div class="opt o${a}" style="justify-content:center"><span class="ic">${ICONS[a]}</span>${esc(q.o[a])}</div><p class="res" style="margin-top:20px">¡Respuesta enviada!</p><p class="sub">Esperando a las demás familias…</p></div></div></div>`;return}
+      if(a!=null){app.innerHTML=`<div class="pwrap">${head}<div class="status"><div><div class="opt o${a}" style="justify-content:center"><span class="ic">${ICONS[a]}</span>${esc(q.o[a])}</div><p class="res" style="margin-top:20px">Answer sent!</p><p class="sub">Waiting for the other families…</p></div></div></div>`;return}
       const end=S.rx+S.rem;
-      app.innerHTML=`<div class="pwrap">${head}<p class="sub" style="margin:8px 0 0">Pregunta ${S.qi+1} de ${S.n} · <span id="pt"></span></p>
+      app.innerHTML=`<div class="pwrap">${head}<p class="sub" style="margin:8px 0 0">Question ${S.qi+1} of ${S.n} · <span id="pt"></span></p>
         <div style="font-size:23px;font-weight:800;line-height:1.15;margin:6px 0 10px">${esc(q.t)}</div>
         ${q.b?`<div style="display:flex;justify-content:center">${board(q.b,Math.min(innerWidth-40,290))}</div>`:""}
         <div class="popts">${q.o.map((o,i)=>`<button class="opt o${i}" data-i="${i}"><span class="ic">${ICONS[i]}</span>${esc(o)}</button>`).join("")}</div></div>`;
@@ -2690,14 +2690,14 @@ function player(){
       const up=()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000)),el=$("#pt");if(el)el.textContent=s+" s"};up();rt=setInterval(up,500);return}
     if(S.ph=="rev"||S.ph=="board"){const a=answered[S.qi],ok=T&&T.lq==S.qi&&T.lp>0,q=S.q;
       app.innerHTML=`<div class="pwrap">${head}<div class="status"><div>
-        <p class="res" style="color:${ok?"var(--good)":a==null?"var(--muted)":"var(--bad)"}">${ok?"¡Correcto! ✔":a==null?"¡Se acabó el tiempo!":"¡Uy, no era!"}</p>
-        ${ok?`<p style="font-size:30px;font-weight:800">+${T.lp} puntos</p>`:""}
-        <p class="sub">La respuesta era:</p><div class="opt o${S.cor}" style="justify-content:center"><span class="ic">✔</span>${esc(q.o[S.cor])}</div>
-        ${T?`<p style="font-size:22px;margin-top:20px">Van en el lugar <b>${T.k}</b> con <b>${T.s}</b> puntos</p>`:""}</div></div></div>`;
+        <p class="res" style="color:${ok?"var(--good)":a==null?"var(--muted)":"var(--bad)"}">${ok?"Correct! ✔":a==null?"Time’s up!":"Oops, not quite!"}</p>
+        ${ok?`<p style="font-size:30px;font-weight:800">+${T.lp} points</p>`:""}
+        <p class="sub">The answer was:</p><div class="opt o${S.cor}" style="justify-content:center"><span class="ic">✔</span>${esc(q.o[S.cor])}</div>
+        ${T?`<p style="font-size:22px;margin-top:20px">You’re in place <b>${T.k}</b> with <b>${T.s}</b> points</p>`:""}</div></div></div>`;
       if(ok)beep(784,.15);return}
     if(S.ph=="end"){const k=T?T.k:0;
       app.innerHTML=`<div class="pwrap">${head}<div class="status"><div><span class="crown">${k==1?"🏆":k==2?"🥈":k==3?"🥉":"♞"+VS}</span>
-        <p class="res">${k==1?"¡Campeones!":k<=3&&k?"¡Al podio!":"¡Bien jugado!"}</p>${T?`<p style="font-size:22px">Lugar <b>${k}</b> con <b>${T.s}</b> puntos</p>`:""}<p class="sub">¡Gracias por jugar en familia!</p></div></div></div>`;
+        <p class="res">${k==1?"Champions!":k<=3&&k?"On the podium!":"Well played!"}</p>${T?`<p style="font-size:22px">Place <b>${k}</b> with <b>${T.s}</b> points</p>`:""}<p class="sub">Thanks for playing as a family!</p></div></div></div>`;
       if(k&&k<=3)confetti()}}
   render();connect();
 }
