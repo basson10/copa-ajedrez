@@ -2606,12 +2606,13 @@ function host(){
 
   function render(){render0();if(G&&G.code)addRestart()}
   function addRestart(){const d=document.createElement("div");d.className="rst";
-    d.innerHTML=`<button class="ghost" id="rs">⟲ Restart quiz</button><div class="rsp hide" id="rsp"><b>Restart the quiz?</b>
+    d.innerHTML=`<button class="ghost" id="rs">⟲ Restart / End</button><div class="rsp hide" id="rsp"><b>What do you want to do?</b>${G.ph=="lobby"||G.ph=="end"?"":`<button id="rs3" style="background:var(--c2);color:#2a1b12">🏁 End now &amp; show winners</button>`}
       <button id="rs1">Same families, restart at 0</button><button id="rs2" style="background:var(--c0)">New game (new room &amp; QR)</button><button class="ghost" id="rs0">Cancel</button></div>`;
     app.appendChild(d);$("#rs").onclick=()=>$("#rsp").classList.toggle("hide");$("#rs0").onclick=()=>$("#rsp").classList.add("hide");
     $("#rs1").onclick=()=>{clearInterval(timer);for(const t of Object.values(G.teams)){t.s=0;t.lp=null;t.lq=-1}
       Object.assign(G,{ph:"lobby",qi:-1,ans:{},gid:Math.random().toString(36).slice(2,8)});save();pub();render()};
-    $("#rs2").onclick=()=>{clearInterval(timer);hardReset()}}
+    $("#rs2").onclick=()=>{clearInterval(timer);hardReset()};
+    const e=$("#rs3");if(e)e.onclick=()=>{if(G.ph=="q")reveal();G.ph="end";save();pub();render();confetti()}}
   function render0(){
     if(!G||G.ph=="setup"){return renderSetup()}
     const url=location.href.split(/[?#]/)[0]+"?sala="+G.code+(G.b?"&b="+G.b:"");
