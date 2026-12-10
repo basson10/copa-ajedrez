@@ -61,7 +61,7 @@ background:conic-gradient(var(--c2) calc(var(--p)*1%),#ffffff1a 0);position:rela
 .timer span{position:relative}
 .opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:20px}
 .opt{display:flex;align-items:center;gap:14px;border-radius:18px;padding:14px 18px;font-size:clamp(20px,2.6vw,32px);font-weight:800;min-height:84px;color:#fff;position:relative;overflow:hidden;text-align:left;transition:opacity .3s,transform .3s}
-.opt .ic{font-size:1.3em;flex:none;width:1.3em;text-align:center}
+.opt .ic{flex:none;width:1.6em;height:1.6em;border-radius:50%;background:#ffffff33;display:grid;place-items:center;font-size:.9em}
 .opt .bar{position:absolute;left:0;bottom:0;height:8px;background:#fff8}
 .opt .cnt{margin-left:auto;font-size:.9em}
 .o0{background:var(--c0)}.o1{background:var(--c1)}.o2{background:var(--c2)}.o3{background:var(--c3)}
@@ -2527,7 +2527,7 @@ const R=[
 const $=s=>document.querySelector(s),app=$("#app");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
 const VS="︎",GL={k:"♚",q:"♛",r:"♜",b:"♝",n:"♞",p:"♟"};
-const ICONS=["♚","♛","♜","♞"].map(c=>c+VS);
+const ICONS=["A","B","C","D"];
 const AVP=["♔","♕","♖","♗","♘","♙"],AVC=["#e0483d","#2f6fdb","#e9a91c","#169c7f","#9b59d0","#e2721b"];
 const BROKERS=["wss://broker.hivemq.com:8884/mqtt","wss://broker.emqx.io:8084/mqtt"];
 const PFX="copa-ajedrez-fam-v1/";
