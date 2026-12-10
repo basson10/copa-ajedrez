@@ -2709,7 +2709,11 @@ function player(){
         <div class="popts">${q.o.map((o,i)=>`<button class="opt o${i}" data-i="${i}"><span class="ic">${ICONS[i]}</span>${esc(o)}</button>`).join("")}</div></div>`;
       app.querySelectorAll(".popts button").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
       const up=()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000)),el=$("#pt");if(el)el.textContent=s+" s"};up();rt=setInterval(up,500);return}
-    if(S.ph=="rev"||S.ph=="board"){const a=answered[S.g+":"+S.qi],ok=T&&T.lq==S.qi&&T.lp>0,q=S.q;
+    const plb=()=>{const L=Object.entries(S.teams).map(([id,t])=>({id,...t})).sort((x,y)=>x.k-y.k);
+      let rows=L.slice(0,8);const mine=L.find(t=>t.id==me.id);if(mine&&mine.k>8)rows.push(mine);
+      return`<div class="lb" style="gap:8px;width:100%">${rows.map(t=>`<div class="lbr" style="font-size:18px;padding:6px 14px 6px 6px;${t.id==me.id?"background:var(--c2);box-shadow:0 0 0 3px #fff":""}"><span class="rk" style="width:30px">${t.k}</span>${av(t)}<span class="nm">${esc(t.n)}${t.id==me.id?" (you)":""}</span><span>${t.s}</span></div>`).join("")}</div>`};
+    if(S.ph=="board"){app.innerHTML=`<div class="pwrap">${head}<h2 style="margin-top:14px;text-align:center">Leaderboard</h2><p class="sub" style="text-align:center;margin:0 0 6px">After question ${S.qi+1} of ${S.n}</p>${plb()}</div>`;return}
+    if(S.ph=="rev"){const a=answered[S.g+":"+S.qi],ok=T&&T.lq==S.qi&&T.lp>0,q=S.q;
       app.innerHTML=`<div class="pwrap">${head}<div class="status"><div>
         <p class="res" style="color:${ok?"var(--good)":a==null?"var(--muted)":"var(--bad)"}">${ok?"Correct! ✔":a==null?"Time’s up!":"Oops, not quite!"}</p>
         ${ok?`<p style="font-size:30px;font-weight:800">+${T.lp} points</p>`:""}
@@ -2718,7 +2722,7 @@ function player(){
       if(ok)beep(784,.15);return}
     if(S.ph=="end"){const k=T?T.k:0;
       app.innerHTML=`<div class="pwrap">${head}<div class="status"><div><span class="crown">${k==1?"🏆":k==2?"🥈":k==3?"🥉":"♞"+VS}</span>
-        <p class="res">${k==1?"Champions!":k<=3&&k?"On the podium!":"Well played!"}</p>${T?`<p style="font-size:22px">Place <b>${k}</b> with <b>${T.s}</b> points</p>`:""}<p class="sub">Thanks for playing as a family!</p></div></div></div>`;
+        <p class="res">${k==1?"Champions!":k<=3&&k?"On the podium!":"Well played!"}</p>${T?`<p style="font-size:22px">Place <b>${k}</b> with <b>${T.s}</b> points</p>`:""}<p class="sub">Thanks for playing as a family!</p></div></div><h2 style="text-align:center">Final ranking</h2>${plb()}</div>`;
       if(k&&k<=3)confetti()}}
   render();connect();
 }
