@@ -72,6 +72,7 @@ background:conic-gradient(var(--c2) calc(var(--p)*1%),#ffffff1a 0);position:rela
 .board{display:grid;grid-template-columns:18px repeat(8,minmax(0,1fr));width:min(100%,var(--bs,360px));border-radius:10px;overflow:hidden;border:6px solid #5a3b22;background:#5a3b22;flex:none}
 .sq{aspect-ratio:1;display:grid;place-items:center;font-size:calc(var(--bs,360px)/10.5);line-height:1;position:relative}
 .sq.l{background:var(--light)}.sq.d{background:var(--dark)}
+.art{width:var(--as);height:var(--as);border-radius:50%;display:grid;place-items:center;font-size:calc(var(--as)*.46);line-height:1;color:#2a1b12;flex:none;letter-spacing:-.05em;background:radial-gradient(circle at 35% 30%,#fff8e6,var(--light) 55%,var(--dark));box-shadow:0 8px 0 #1a100a,inset 0 0 0 8px #ffffff55;margin:6px 0}
 .lab{color:var(--muted);font-size:11px;display:grid;place-items:center;background:#5a3b22}
 .pc{text-shadow:0 0 1px #000,0 1px 1px #000a}
 .pc.w{color:#fff;-webkit-text-stroke:1px #333}
@@ -2538,6 +2539,12 @@ function board(spec,size){
     for(let f=0;f<8;f++){const sq="abcdefgh"[f]+r,p=pcs[sq],d=(f+r)%2==1?"l":"d";
       h+=`<div class="sq ${d}">${p?`<span class="pc ${p===p.toUpperCase()?"w":"b"}">${GL[p.toLowerCase()]+VS}</span>`:""}${mk[sq]?`<span class="mk">${esc(mk[sq])}</span>`:""}</div>`}}
   h+=`<div class="lab"></div>`+"abcdefgh".split("").map(c=>`<div class="lab">${c}</div>`).join("")+"</div>";return h}
+const ART=[[/computer/i,"🖥️"],[/World Champion/i,"🏆"],[/Carlsen/,"🌍"],[/Chess Day/,"📅"],[/Persian/,"👑"],[/years ago/,"🌍"],[/French/,"🗼"],[/Fool/,"🤡"],
+[/notation|“x”|“\+”|“#”|O-O|“N”|the move/,"📝"],[/castl/i,"♚♜"],[/stalemate|no legal moves|nobody wins/i,"🤝"],[/attacks two/,"⚔️"],
+[/knight/i,"♞"],[/bishop/i,"♝"],[/rook/i,"♜"],[/queen/i,"♛"],[/pawn/i,"♟"],[/king/i,"♚"],[/chessboard|corner square/i,"#"],[/White/,"♔♚"],[/pieces/i,"♜♞♝"]];
+function pic(Q,size){if(Q.b)return board(Q.b,size);let a="♟♞♜";for(const[re,v]of ART)if(re.test(Q.t)){a=v;break}
+  if(a=="#")return board("-",size);const g=[...a].filter(c=>c!="️").map(c=>"♔♕♖♗♘♙♚♛♜♝♞♟".includes(c)?c+VS:c).join("");
+  return`<div class="art" style="--as:${Math.min(size,260)}px">${g}</div>`}
 function av(t){return`<span class="av" style="background:${AVC[t.c|0]||AVC[0]}">${AVP[t.p|0]||AVP[0]}</span>`}
 function mqttConnect(bi,onConnect){
   const c=mqtt.connect(BROKERS[bi],{clientId:"cc"+Math.random().toString(16).slice(2,10),reconnectPeriod:2000,connectTimeout:8000,keepalive:30});
@@ -2589,7 +2596,8 @@ function host(){
       if(a&&a.c===Q.a)pts=Math.round(1000-500*Math.min(1,a.t/T));
       t.lp=a?pts:null;t.lq=G.qi;t.s+=pts}
     G.ph="rev";save();pub();render();beep(523,.15);setTimeout(()=>beep(784,.25),150)}
-  function next(){if(G.ph=="rev"){G.ph="board";save();pub();render()}
+  const showLB=()=>(G.qi+1)%5==0||G.qi+1>=G.qs.length;
+  function next(){if(G.ph=="rev"&&showLB()){G.ph="board";save();pub();render()}
     else if(G.qi+1<G.qs.length)ask(G.qi+1);else{G.ph="end";save();pub();render();confetti()}}
   window.onkeydown=e=>{if((e.key==" "||e.key=="Enter")&&e.target.tagName!="INPUT"&&e.target.tagName!="BUTTON"){const b=$("#nx");if(b){e.preventDefault();b.click()}}};
 
@@ -2613,8 +2621,8 @@ function host(){
       app.innerHTML=`<div class="wrap"><div class="qhead"><span class="pill">${esc(Q.r)}</span><span class="pill">Question ${G.qi+1} of ${G.qs.length}</span></div>
         <div class="qtext">${esc(Q.t)}</div>
         <div class="qbody">${rv?`<div class="answered"><b>${cnt[Q.a]}</b>of ${nT} got it right</div>`:`<div class="timer" id="tm" style="--p:${p}"><span>${Math.ceil((G.end-Date.now())/1000)}</span></div>`}
-          ${board(Q.b,Math.min(400,innerHeight*.42))}
-          ${rv?`<button class="big" id="nx">Leaderboard ▸</button>`:`<div class="answered"><b>${na}</b>of ${nT} answered</div>`}</div>
+          ${pic(Q,Math.min(400,innerHeight*.42))}
+          ${rv?`<button class="big" id="nx">${showLB()?"Leaderboard ▸":"Next question ▸"}</button>`:`<div class="answered"><b>${na}</b>of ${nT} answered</div>`}</div>
         <div class="opts">${Q.o.map((o,i)=>`<div class="opt o${i} ${rv?(i===Q.a?"win":"dim"):""}"><span class="ic">${rv&&i===Q.a?"✔":ICONS[i]}</span><span>${esc(o)}</span>${rv?`<span class="cnt">${cnt[i]}</span><span class="bar" style="width:${nT?cnt[i]/nT*100:0}%"></span>`:""}</div>`).join("")}</div>
         ${rv?"":`<p style="text-align:center;margin-top:14px"><button class="ghost" id="skip">Show answer now</button></p>`}</div>`;
       if(rv)$("#nx").onclick=next;else $("#skip").onclick=reveal;return}
@@ -2684,7 +2692,7 @@ function player(){
       const end=S.rx+S.rem;
       app.innerHTML=`<div class="pwrap">${head}<p class="sub" style="margin:8px 0 0">Question ${S.qi+1} of ${S.n} · <span id="pt"></span></p>
         <div style="font-size:23px;font-weight:800;line-height:1.15;margin:6px 0 10px">${esc(q.t)}</div>
-        ${q.b?`<div style="display:flex;justify-content:center">${board(q.b,Math.min(innerWidth-40,290))}</div>`:""}
+        <div style="display:flex;justify-content:center">${pic(q,q.b?Math.min(innerWidth-40,290):130)}</div>
         <div class="popts">${q.o.map((o,i)=>`<button class="opt o${i}" data-i="${i}"><span class="ic">${ICONS[i]}</span>${esc(o)}</button>`).join("")}</div></div>`;
       app.querySelectorAll(".popts button").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
       const up=()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000)),el=$("#pt");if(el)el.textContent=s+" s"};up();rt=setInterval(up,500);return}
