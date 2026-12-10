@@ -73,6 +73,8 @@ background:conic-gradient(var(--c2) calc(var(--p)*1%),#ffffff1a 0);position:rela
 .sq{aspect-ratio:1;display:grid;place-items:center;font-size:calc(var(--bs,360px)/10.5);line-height:1;position:relative}
 .sq.l{background:var(--light)}.sq.d{background:var(--dark)}
 .art{width:var(--as);height:var(--as);border-radius:50%;display:grid;place-items:center;font-size:calc(var(--as)*.46);line-height:1;color:#2a1b12;flex:none;letter-spacing:-.05em;background:radial-gradient(circle at 35% 30%,#fff8e6,var(--light) 55%,var(--dark));box-shadow:0 8px 0 #1a100a,inset 0 0 0 8px #ffffff55;margin:6px 0}
+.rst{position:fixed;left:12px;bottom:12px;z-index:5}.rst #rs{min-height:38px;font-size:14px;padding:4px 14px}
+.rsp{position:absolute;left:0;bottom:48px;width:300px;background:var(--wood);border-radius:16px;padding:14px;display:grid;gap:8px;box-shadow:0 10px 30px #000a}
 .lab{color:var(--muted);font-size:11px;display:grid;place-items:center;background:#5a3b22}
 .pc{text-shadow:0 0 1px #000,0 1px 1px #000a}
 .pc.w{color:#fff;-webkit-text-stroke:1px #333}
@@ -2555,6 +2557,7 @@ let actx;function beep(f,d=.12,v=.08){try{actx=actx||new AudioContext();const o=
 function confetti(){const c=document.createElement("div");c.className="confetti";for(let i=0;i<120;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"vw";p.style.background=AVC[i%6];p.style.animationDuration=2+Math.random()*3+"s";p.style.animationDelay=Math.random()*1.5+"s";c.appendChild(p)}document.body.appendChild(c);setTimeout(()=>c.remove(),7000)}
 const params=new URLSearchParams(location.search);
 const sala=(params.get("sala")||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+if(location.hash=="#reset"){ls.set("cc-host",null);history.replaceState(null,"",location.pathname+location.search)}
 if(sala)player();else host();
 
 /* =================== ANFITRIÓN (pantalla del proyector) =================== */
@@ -2564,7 +2567,7 @@ function host(){
   const allQ=()=>R.filter(r=>G.rounds.includes(r.id)).flatMap(r=>r.q.map(q=>({r:r.n,s:r.s,t:q[0],o:q[1],a:q[2],b:q[3]||""})));
   const ranked=()=>Object.entries(G.teams).map(([id,t])=>({id,...t})).sort((a,b)=>b.s-a.s);
   function pub(){if(!cli)return;const Q=G.qs[G.qi]||null;
-    const st={ph:G.ph,qi:G.qi,n:G.qs.length,at:Date.now(),
+    const st={g:G.gid||"0",ph:G.ph,qi:G.qi,n:G.qs.length,at:Date.now(),
       q:Q&&{r:Q.r,t:Q.t,o:Q.o,b:Q.b},rem:G.ph=="q"?Math.max(0,G.end-Date.now()):0,
       cor:G.ph=="q"?null:Q?Q.a:null,teams:{}};
     ranked().forEach((t,i)=>st.teams[t.id]={n:t.n,c:t.c,p:t.p,s:t.s,k:i+1,lp:t.lp??null,lq:t.lq??-1});
@@ -2583,7 +2586,7 @@ function host(){
         if(Object.keys(G.ans).length>=Object.keys(G.teams).length)reveal();else render()}});
   }
   function newGame(rounds,mult){G={code:Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.random()*24|0]).join(""),
-    rounds,mult,teams:{},ph:"lobby",qi:-1,qs:[],ans:{},b:0};G.qs=allQ();save();start();render()}
+    gid:Math.random().toString(36).slice(2,8),rounds,mult,teams:{},ph:"lobby",qi:-1,qs:[],ans:{},b:0};G.qs=allQ();save();start();render()}
   function ask(i){G.qi=i;G.ph="q";G.ans={};const Q=G.qs[i];const dur=Math.round(Q.s*G.mult)*1000;
     G.st=Date.now();G.end=G.st+dur;save();pub();render();tick()}
   function tick(){clearInterval(timer);timer=setInterval(()=>{if(G.ph!="q"){clearInterval(timer);return}
@@ -2601,7 +2604,15 @@ function host(){
     else if(G.qi+1<G.qs.length)ask(G.qi+1);else{G.ph="end";save();pub();render();confetti()}}
   window.onkeydown=e=>{if((e.key==" "||e.key=="Enter")&&e.target.tagName!="INPUT"&&e.target.tagName!="BUTTON"){const b=$("#nx");if(b){e.preventDefault();b.click()}}};
 
-  function render(){
+  function render(){render0();if(G&&G.code)addRestart()}
+  function addRestart(){const d=document.createElement("div");d.className="rst";
+    d.innerHTML=`<button class="ghost" id="rs">⟲ Restart quiz</button><div class="rsp hide" id="rsp"><b>Restart the quiz?</b>
+      <button id="rs1">Same families, restart at 0</button><button id="rs2" style="background:var(--c0)">New game (new room &amp; QR)</button><button class="ghost" id="rs0">Cancel</button></div>`;
+    app.appendChild(d);$("#rs").onclick=()=>$("#rsp").classList.toggle("hide");$("#rs0").onclick=()=>$("#rsp").classList.add("hide");
+    $("#rs1").onclick=()=>{clearInterval(timer);for(const t of Object.values(G.teams)){t.s=0;t.lp=null;t.lq=-1}
+      Object.assign(G,{ph:"lobby",qi:-1,ans:{},gid:Math.random().toString(36).slice(2,8)});save();pub();render()};
+    $("#rs2").onclick=()=>{clearInterval(timer);hardReset()}}
+  function render0(){
     if(!G||G.ph=="setup"){return renderSetup()}
     const url=location.href.split(/[?#]/)[0]+"?sala="+G.code+(G.b?"&b="+G.b:"");
     const nT=Object.keys(G.teams).length,Q=G.qs[G.qi];
@@ -2638,6 +2649,7 @@ function host(){
         <p style="margin-top:24px"><button class="ghost" id="reset">New game</button></p></div>`;
       $("#reset").onclick=resetGame}
   }
+  function hardReset(){if(cli){cli.publish(PFX+G.code+"/s",JSON.stringify({ph:"closed"}),{qos:1,retain:true});cli.end()}cli=null;G=null;ls.set("cc-host",null);renderSetup()}
   function resetGame(){const ok=$("#reset");if(ok.dataset.sure){if(cli){cli.publish(PFX+G.code+"/s",JSON.stringify({ph:"closed"}),{qos:1,retain:true});cli.end()}cli=null;G=null;ls.set("cc-host",null);renderSetup()}
     else{ok.dataset.sure=1;ok.textContent="Sure? Tap again to erase everything"}}
   function renderSetup(){
@@ -2676,18 +2688,18 @@ function player(){
     const pick=(sel,k)=>$(sel).onclick=e=>{const b=e.target.closest("button");if(!b)return;me[k]=+b.dataset.i;$(sel).querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b))};
     pick("#pp","p");pick("#pc","c");
     $("#f").onsubmit=e=>{e.preventDefault();const n=$("#n").value.trim();if(!n)return;me.n=n;me.joined=true;lastKey="";save();join();render()}}
-  function answer(i){if(!S||S.ph!="q")return;answered[S.qi]=i;save();
+  function answer(i){if(!S||S.ph!="q")return;answered[S.g+":"+S.qi]=i;save();
     cli.publish(PFX+sala+"/a",JSON.stringify({id:me.id,qi:S.qi,c:i}),{qos:1});if(navigator.vibrate)navigator.vibrate(40);render()}
   function render(){
     if(!me.joined)return form();
     const T=S&&S.teams&&S.teams[me.id],head=`<div class="me">${av(me)}<span style="flex:1">${esc(me.n)}</span>${T?`<span class="pill">${T.s} pts</span>`:""}</div>`;
-    const key=S?[S.ph,S.qi,answered[S.qi],T&&T.s].join("|"):"";
+    const key=S?[S.g,S.ph,S.qi,answered[S.g+":"+S.qi],T&&T.s].join("|"):"";
     if(!S){app.innerHTML=`<div class="pwrap">${head}<div class="status"><div><p class="res">Connecting…</p><p class="sub">If this takes long, check the phone’s internet.</p></div></div></div>`;return}
     if(key==lastKey)return;lastKey=key;clearInterval(rt);
     if(S.ph=="closed"){app.innerHTML=`<div class="pwrap">${head}<div class="status"><p class="res">The game is over</p></div></div>`;return}
     if(S.ph=="lobby"){app.innerHTML=`<div class="pwrap">${head}<div class="status"><div><span class="crown">${AVP[me.p]}</span><p class="res">You’re in!</p><p class="sub" style="font-size:20px">Look at the big screen. The game starts soon.</p><p><button class="ghost" id="ed">Change name or piece</button></p></div></div></div>`;
       $("#ed").onclick=()=>{me.joined=false;lastKey="";form()};return}
-    if(S.ph=="q"){const a=answered[S.qi],q=S.q;
+    if(S.ph=="q"){const a=answered[S.g+":"+S.qi],q=S.q;
       if(a!=null){app.innerHTML=`<div class="pwrap">${head}<div class="status"><div><div class="opt o${a}" style="justify-content:center"><span class="ic">${ICONS[a]}</span>${esc(q.o[a])}</div><p class="res" style="margin-top:20px">Answer sent!</p><p class="sub">Waiting for the other families…</p></div></div></div>`;return}
       const end=S.rx+S.rem;
       app.innerHTML=`<div class="pwrap">${head}<p class="sub" style="margin:8px 0 0">Question ${S.qi+1} of ${S.n} · <span id="pt"></span></p>
@@ -2696,7 +2708,7 @@ function player(){
         <div class="popts">${q.o.map((o,i)=>`<button class="opt o${i}" data-i="${i}"><span class="ic">${ICONS[i]}</span>${esc(o)}</button>`).join("")}</div></div>`;
       app.querySelectorAll(".popts button").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
       const up=()=>{const s=Math.max(0,Math.ceil((end-Date.now())/1000)),el=$("#pt");if(el)el.textContent=s+" s"};up();rt=setInterval(up,500);return}
-    if(S.ph=="rev"||S.ph=="board"){const a=answered[S.qi],ok=T&&T.lq==S.qi&&T.lp>0,q=S.q;
+    if(S.ph=="rev"||S.ph=="board"){const a=answered[S.g+":"+S.qi],ok=T&&T.lq==S.qi&&T.lp>0,q=S.q;
       app.innerHTML=`<div class="pwrap">${head}<div class="status"><div>
         <p class="res" style="color:${ok?"var(--good)":a==null?"var(--muted)":"var(--bad)"}">${ok?"Correct! ✔":a==null?"Time’s up!":"Oops, not quite!"}</p>
         ${ok?`<p style="font-size:30px;font-weight:800">+${T.lp} points</p>`:""}
