@@ -2585,7 +2585,7 @@ function host(){
         G.ans[d.id]={c:ch,t:Date.now()-G.st};save();beep(880,.05,.04);
         if(Object.keys(G.ans).length>=Object.keys(G.teams).length)reveal();else render()}});
   }
-  function newGame(rounds,mult){G={code:Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ"[Math.random()*24|0]).join(""),
+  function newGame(rounds,mult){G={code:"CHESS",
     gid:Math.random().toString(36).slice(2,8),rounds,mult,teams:{},ph:"lobby",qi:-1,qs:[],ans:{},b:0};G.qs=allQ();save();start();render()}
   function ask(i){G.qi=i;G.ph="q";G.ans={};const Q=G.qs[i];const dur=Math.round(Q.s*G.mult)*1000;
     G.st=Date.now();G.end=G.st+dur;save();pub();render();tick()}
